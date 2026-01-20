@@ -1,3 +1,26 @@
+一、流程说明
+3、参考资料
+MIT xv6官方文档
+xv6中文注释版
+相关视频及csdn博文
+二、运行结果
+x86_64-elf-gcc -fno-pic -static -fno-builtin ... -c bootmain.c
+x86_64-elf-ld -m elf_i386 -N -e start -Ttext 0x7C00 -o bootblock.o
+boot block is 453 bytes (max 510)
+dd if=bootblock of=xv6.img conv=notrunc
+dd if=kernel of=xv6.img seek=1 conv=notrunc
+kernel:     file format elf32-i386
+architecture: i386, flags 0x00000112:
+EXEC_P, HAS_SYMS, D_PAGED
+start address 0x0010000c
+三、个人总结
+    通过本次xv6启动流程的实践，我在技术和实践两个层面都获得了显著的学习收获。在技术层面，我深入理解了计算机从BIOS加载、实模式初始化、保护模式切换到内核加载与初始化的完整启动链条，掌握了其中内存分段与分页工作原理的核心机制。同时，我通过配置和调试，切实掌握了在macOS环境下为x86架构进行交叉编译的操作系统构建技能，包括工具链的配置、问题排查以及Makefile的修改与适配。此外，我对操作系统内核的结构有了更清晰的认识，具体体现在理解了ELF文件格式及其在内存中的加载过程，梳理了内核各组件的初始化顺序与依赖关系，并掌握了物理内存管理的基本原理。
+在实践能力层面，我的代码分析与注释能力得到了有效锻炼，能够阅读和理解bootasm.S中的汇编代码，分析其与bootmain.c中C代码的交互逻辑，并为这些复杂代码添加清晰、有益的注释。在问题解决方面，我学会了使用objdump等工具链验证编译结果，理性分析启动失败的可能原因，并积极探索和尝试多种解决方案。最后，本次实践也规范并提升了我的工程实践素养，我熟练运用Git进行分支管理、提交与推送操作，系统性地编写了技术文档与实践报告，并合理组织了项目的代码结构与文件。
+
+
+
+
+
 NOTE: we have stopped maintaining the x86 version of xv6, and switched
 our efforts to the RISC-V version
 (https://github.com/mit-pdos/xv6-riscv.git)
