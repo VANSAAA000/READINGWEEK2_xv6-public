@@ -19,6 +19,12 @@ main(void)
 {
   kinit1(end, P2V(4*1024*1024)); // phys page allocator
   kvmalloc();      // kernel page table
+  cprintf("\n");
+    cprintf("========================================\n");
+    cprintf("[KERNEL] ✓ main() started\n");
+    cprintf("[KERNEL] Initializing xv6 operating system\n");
+    cprintf("========================================\n");
+    cprintf("\n");
   mpinit();        // detect other processors
   lapicinit();     // interrupt controller
   seginit();       // segment descriptors
