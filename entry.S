@@ -1,3 +1,23 @@
+/*
+ * 内核入口点：
+ * - 设置栈指针
+ * - 清零 BSS 段
+ * - 调用 main 函数
+ */
+.text
+.globl _start
+_start:
+# 设置栈指针为 0x7c00（bootloader 栈顶）
+    movl    $0x7c00, %esp
+    # 清零 BSS 段（未初始化数据）
+    movl    $edata, %edi
+    movl    $end, %ecx
+    subl    %edi, %ecx
+    xorl    %eax, %eax
+    cld
+    rep stosb
+    # 跳转到 main 函数
+    call    main
 # The xv6 kernel starts executing in this file. This file is linked with
 # the kernel C code, so it can refer to kernel symbols such as main().
 # The boot block (bootasm.S and bootmain.c) jumps to entry below.
