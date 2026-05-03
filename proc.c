@@ -341,6 +341,7 @@ scheduler(void)
       // before jumping back to us.
       c->proc = p;
       switchuvm(p);
+      cprintf("[SCHED] switch to pid=%d\n", p->pid);
       p->state = RUNNING;
 
       swtch(&(c->scheduler), p->context);
